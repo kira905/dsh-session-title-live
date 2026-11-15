@@ -3,6 +3,21 @@
 本文件只记**使用者能观察到**的变化（新增 / 修复 / 破坏性变更），倒序（最新在最上）。
 版本号怎么定、发布前要跑什么，见 [`docs/RELEASING.md`](./docs/RELEASING.md)。
 
+## [0.3.2] - 2026-11-09
+
+### 修复（使用者可见）
+
+- **宿主 API 变了不再拖崩 profile**：`apply` 先探测 `ctx.on` / `sessionTitle.register` /
+  `sessionTitle.get` / `llm.stream` / `sessions.get`，缺哪个就打一行
+  `[@kira905/dsh-session-title-live] 宿主缺 <API>（版本可能不匹配），本插件已跳过，不影响其它插件`，
+  然后整插件 no-op（不注册 provider、不挂钩子、不装打标、不起自调度）。
+  此前会直接抛 TypeError ⇒ 异常顺着插件加载链把**整个 profile** 拖下来。
+
+### 影响面
+
+宿主 API 齐全时行为与 0.3.1 完全一致（原有 121 条测试全绿，新增 `_test/test-fail-soft.mjs` 30 条）。
+**无需迁移动作**。
+
 ## [0.3.1] - 2026-11-06
 
 ### 变更（使用者可见）

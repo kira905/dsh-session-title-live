@@ -1,6 +1,6 @@
 {
   "name": "@kira905/dsh-session-title-live",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": false,
   "type": "module",
   "main": "lib/index.js",
@@ -22,6 +22,7 @@
   ],
   "files": [
     "lib",
+    "_test",
     "examples",
     "cordis.patch.yml",
     "cordis.patch.yml.example",
@@ -41,7 +42,9 @@
   },
   "scripts": {
     "verify": "node scripts/verify-source.mjs .",
-    "test": "node scripts/verify-source.mjs . && node _test/test-mainline-title.mjs && node _test/test-mark.mjs && node _test/test-self-schedule.mjs && node _test/test-kill-switch.mjs",
+    "test": "node _test/test-mainline-title.mjs && node _test/test-mark.mjs && node _test/test-self-schedule.mjs && node _test/test-kill-switch.mjs && node _test/test-fail-soft.mjs",
+    "test:all": "node scripts/verify-source.mjs . && node _test/test-mainline-title.mjs && node _test/test-mark.mjs && node _test/test-self-schedule.mjs && node _test/test-kill-switch.mjs && node _test/test-fail-soft.mjs",
+    "test:fail-soft": "node _test/test-fail-soft.mjs",
     "test:e2e": "node scripts/test-e2e.mjs"
   },
   "publishConfig": {

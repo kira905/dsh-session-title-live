@@ -149,7 +149,7 @@ dsh plugin --profile web add @kira905/dsh-session-title-live
 
 ```jsonc
 "dependencies": {
-  "@kira905/dsh-session-title-live": "^0.2.5"
+  "@kira905/dsh-session-title-live": "^0.3.2"
 }
 ```
 
@@ -352,8 +352,8 @@ grep -n "id:" <DSH_HOME>/profiles/<name>/cordis.patch.yml
 | 主包版本 | 状态 |
 |---|---|
 | **`0.2.0-rc.2`** | ✅ **已端到端实测（2026-10-16）**：在隔离实例（独立数据根 + 端口 3090，主包 `0.2.0-rc.2`）上**真装真跑** —— 装载面无 `skipping profile bundle` / 无 `failed to import` / 三个 inject 服务（`sessionTitle` / `llm` / `sessions`）全部解析成功；**功能实证** = 新建会话并发一条消息后，标题被生成为 **`【完成】…`**，`【完成】` 正是本插件的**回合状态标记**（本仓 `MARK_RE` 口径） |
-| `0.2.x` 后续版本 | ⚠️ **未实测，不作承诺**（本版声明的区间上界为 `<0.3.0`） |
-| `0.1.1-rc.2` ~ `0.1.5` 线 | ⚠️ **未端到端实测**（历史版本 `v0.2.3` 及之前的声明基线；**本版起 `peerDependencies` 不再声明 0.1.x**） |
+| `0.2.x` 后续版本 | ⚠️ **未实测，不作承诺**（本版不声明 peer 区间；`engines.dsh = ">=0.2.0"`，无上界） |
+| `0.1.1-rc.2` ~ `0.1.5` 线 | ⚠️ **未端到端实测**（历史版本 `v0.2.3` 及之前的实测基线；**本版不声明 `peerDependencies`**，该字段 0.3.1 起已移除） |
 | 自有诊断事件 `session/title-llm-request` | 本插件自身写的诊断事件；官方 0.1.5 / 0.2.0 线未见同名事件（不影响功能，仅供对账） |
 | `>= 0.3.0` | ❌ 未评估（主包若改标题事件 / provider 契约即失效） |
 

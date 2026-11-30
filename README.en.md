@@ -108,7 +108,7 @@ Routes A/B/C are the three manual variants; after those you still need step 2.
 
 ```jsonc
 "dependencies": {
-  "@kira905/dsh-session-title-live": "^0.2.5"
+  "@kira905/dsh-session-title-live": "^0.3.2"
 }
 ```
 
@@ -308,8 +308,8 @@ stripped, at most three layers deep.
 | Host version | Status |
 |---|---|
 | **`0.2.0-rc.2`** | ✅ **Measured end-to-end (2026-10-16)**: installed and exercised for real on an isolated instance (separate data root + port 3090, host `0.2.0-rc.2`) — no `skipping profile bundle`, no `failed to import`, and all three injected services (`sessionTitle` / `llm` / `sessions`) resolved; **functional proof** = after creating a session and sending one message, the title became **`【完成】…`**, and `【完成】` is exactly this plugin's turn-state prefix (its `MARK_RE` contract) |
-| later `0.2.x` | ⚠️ **Not measured; no promise** (the declared upper bound is `<0.3.0`) |
-| the `0.1.1-rc.2` – `0.1.5` lines | ⚠️ **Not end-to-end tested** (the declared baseline of `v0.2.3` and earlier; **this version no longer declares a 0.1.x range**) |
+| later `0.2.x` | ⚠️ **Not measured; no promise** (no peer range is declared; `engines.dsh = ">=0.2.0"`, no upper bound) |
+| the `0.1.1-rc.2` – `0.1.5` lines | ⚠️ **Not end-to-end tested** (the measured baseline of `v0.2.3` and earlier; **this version declares no `peerDependencies`** — the field was removed in 0.3.1) |
 | Its own diagnostic event `session/title-llm-request` | A diagnostic event written by this plugin itself; no event of the same name was found in the official 0.1.5 / 0.2.0 lines (it does not affect functionality, it exists only for reconciliation) |
 | `>= 0.3.0` | ❌ Not assessed (it breaks if the host changes the title events or the provider contract) |
 
